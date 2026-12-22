@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wall Climbing Robot</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f2eb;
+    --bg2: #ede9df;
+    --surface: #f9f7f2;
+    --border: #cdc9b8;
+    --olive: #5c6b2e;
+    --olive-dark: #3d4a1a;
+    --olive-mid: #7a8c3a;
+    --olive-light: #b5c074;
+    --olive-pale: #dde4c0;
+    --sage: #8fa86e;
+    --cream: #f5f2eb;
+    --text: #2a2e1a;
+    --muted: #6b7050;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(245,242,235,0.95);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--olive-dark);
+    text-decoration: none;
+  }
+
+  .back-link {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover { color: var(--olive); }
+
+  .page-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 6rem 4rem 8rem;
+  }
+
+  .page-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .page-eyebrow::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--sage);
+    display: block;
+  }
+
+  .page-title {
+    font-family: var(--serif);
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--olive-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .page-title em {
+    font-style: italic;
+    color: var(--olive-mid);
+  }
+
+  .page-subtitle {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    border-left: 2px solid var(--olive-pale);
+    padding-left: 1.5rem;
+    margin-bottom: 4rem;
+    max-width: 520px;
+    line-height: 1.8;
+  }
+
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 4rem;
+  }
+
+  .image-block {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+    background: var(--bg2);
+  }
+
+  .image-block img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .image-placeholder {
+    width: 100%;
+    aspect-ratio: 16/10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: var(--olive-pale);
+  }
+
+  .image-placeholder svg { opacity: 0.4; }
+
+  .image-placeholder p {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--olive);
+    opacity: 0.7;
+  }
+
+  .image-caption {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  /* Styling for the embedded Figma frames */
+  .embed-container {
+    margin: 2rem 0 4rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+  }
+
+  .embed-container iframe {
+    width: 100%;
+    height: 450px;
+    border: none;
+    display: block;
+  }
+
+  .project-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 4rem;
+  }
+
+  .meta-cell {
+    background: var(--surface);
+    padding: 1.5rem;
+  }
+
+  .meta-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+
+  .meta-value {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--olive-dark);
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 4rem;
+  }
+
+  .chip {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    padding: 0.4rem 1rem;
+    background: var(--olive-pale);
+    color: var(--olive-dark);
+    border-radius: 50px;
+    border: 1px solid var(--olive-light);
+  }
+
+  /* Next Project / Illustration Section */
+  .next-project-section {
+    margin-top: 6rem;
+    padding-top: 4rem;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--olive-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-desc {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+
+  .robot-illustration {
+    display: flex;
+    justify-content: center;
+    margin: 3rem 0;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .footer-copy {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+  }
+
+  .footer-tagline {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .page-content { padding: 4rem 1.5rem 6rem; }
+    .project-meta { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Shannon Wu</a>
+  <a href="index.html" class="back-link">← Back to portfolio</a>
+</nav>
+
+<div class="page-content">
+
+  <div class="page-eyebrow">01 / Project Team - UCI Rocket Project Solids</div>
+  <h1 class="page-title"><em>Wall Climbing Robot</em></h1>
+  <p class="page-subtitle">
+      Just a couple of college kids building Mach 2 rockets.
+  </p>
+
+  <div class="divider"></div>
+<p style="margin-bottom: 2rem; color: var(--text);">
+    <div class="image-block">
+    <img src="epm bot.png" alt="cad"
+      onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><rect x=\'8\' y=\'12\' width=\'32\' height=\'24\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><path d=\'M16 12V8H32V12\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'14\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'34\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/></svg><p>Add Robot Photo Here</p></div>'">
+  </div>
+  <p class="image-caption">CAD of the robot, worked on by our payload team of four</p>
+
+    For the IREC 2027 Payload Challenge, our team is designing a wall climbing robot capable of navigating vertical surfaces for search and rescue missions. 
+    The robot utilizes magnetic adhesion via electropermanent magnets to maintain stability while climbing.
+ 
+<p>
+  <b>
+    What are EPMs
+  </b>
+  </p>
+  
+<div style="margin-bottom: 30px;"><p>
+    
+    Electropermanent magnets (EPMs) use Neodymium and Alnico magnets to create a magnetic field that can be switched on and off with a pulse of electricity. It relies on the difference in coercivity between the two types of magnets to switch the polarity of the Alnico, which is the weaker magnet, without affecting the Neodymium, which is the stronger magnet.
+    The diagram below illustrates how the EPM works. In one direction of the current, the polarities of the magnets are aligned, creating a strong magnetic field. In the opposite direction of the current, the polarities are opposed, canceling out the magnetic field.
+    The Neodymium and Alnico must sit between iron keepers, usually low carbon steel or pure iron, which have low coercivity and high magnetic permeability. The keepers help to concentrate the magnetic field and allow the EPM to attach itself to ferromagnetic surfaces.
+</p>
+</div>
+
+
+<div class="image-block">
+    <img src="epm diagram.png" alt="cad"
+      onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><rect x=\'8\' y=\'12\' width=\'32\' height=\'24\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><path d=\'M16 12V8H32V12\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'14\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'34\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/></svg><p>Add Robot Photo Here</p></div>'">
+  </div>
+  <p class="image-caption">How an EPM works - the arrows indicate the magnetic field, the left image is when the EPM is on and the right image is when the EPM is off</p>
+
+  <div style="margin-bottom: 30px;"><p>
+    Using Ampere's Law, we can derive the voltage and current requirements to actuate the EPMs. This depends on the number of coil turns, the resistance of the coils, and the size of the magnets. The EPMs are designed to provide sufficient adhesion to support a 2 kg weight, and I have attached the hand calcs below. Note that this is a theoretical yield, and we have yet to confirm this number during testing.
+</p>
+<div class="image-block">
+    <img src="variable defs.png" alt="cad"
+      onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><rect x=\'8\' y=\'12\' width=\'32\' height=\'24\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><path d=\'M16 12V8H32V12\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'14\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'34\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/></svg><p>Add Robot Photo Here</p></div>'">
+  </div>
+    <p class="image-caption">Variable definitions for the hand calcs</p>
+
+<div class="image-block">
+    <img src="givens.png" alt="cad"
+      onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><rect x=\'8\' y=\'12\' width=\'32\' height=\'24\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><path d=\'M16 12V8H32V12\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'14\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'34\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/></svg><p>Add Robot Photo Here</p></div>'">
+  </div>
+      <p class="image-caption">Givens based on the magnet size</p>
+
+
+  <div class="image-block">
+    <img src="resistance.png" alt="cad"
+      onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><rect x=\'8\' y=\'12\' width=\'32\' height=\'24\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><path d=\'M16 12V8H32V12\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'14\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'34\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/></svg><p>Add Robot Photo Here</p></div>'">
+  </div>
+    <p class="image-caption">Resistance values for the coils</p>
+
+
+  <div class="image-block">
+    <img src="electrical calcs.png" alt="cad"
+      onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><rect x=\'8\' y=\'12\' width=\'32\' height=\'24\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><path d=\'M16 12V8H32V12\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'14\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'34\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/></svg><p>Add Robot Photo Here</p></div>'">
+  </div>
+    <p class="image-caption">Electrical calculations of current and voltage for the EPM, the "TURNING ON in free air" section shows why the EPM to attach itself to iron keepers</p>
+
+</div>
+
+ <p>
+  <b>
+    Why EPMs
+  </b>
+  </p>
+  
+<div style="margin-bottom: 30px;"><p>
+    The benefit of electropermanet magnets is that they can be turned on and off with a pulse of electricity, allowing the robot to adhere to and release from surfaces without continuous power consumption. This is crucial for energy efficiency during extended missions.
+</p>
+</div>
+
+<p>
+  <b>
+    My work
+  </b>
+  </p>
+  
+<div style="margin-bottom: 30px;"><p>
+    As one of the payload structure engineers, I am responsible for the EPM design and integration into the robot. This includes reading existing literature on EPMs, selecting appropriate magnets, performing hand calcs to determine the electrical requirements, and testing the EPMs to ensure reliable adhesion.
+</p>
+</div>
+
+
+
+
+  <div class="image-block">
+    <img src="isometric view.png" alt="cad"
+      onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><rect x=\'8\' y=\'12\' width=\'32\' height=\'24\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><path d=\'M16 12V8H32V12\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'14\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><circle cx=\'34\' cy=\'36\' r=\'4\' stroke=\'#5c6b2e\' stroke-width=\'2\'/></svg><p>Add Robot Photo Here</p></div>'">
+  </div>
+  <p class="image-caption">CAD of the EPM (isometric view)</p>
+</div>
+
+
+<footer>
+  <span class="footer-copy">© 2026 Shannon Wu</span>
+  <span class="footer-tagline">Inspired by nature. Built for the future.</span>
+</footer>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
