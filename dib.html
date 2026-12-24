@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pomelo Noise Absorber — Shannon Wu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f2eb;
+    --bg2: #ede9df;
+    --surface: #f9f7f2;
+    --border: #cdc9b8;
+    --olive: #5c6b2e;
+    --olive-dark: #3d4a1a;
+    --olive-mid: #7a8c3a;
+    --olive-light: #b5c074;
+    --olive-pale: #dde4c0;
+    --sage: #8fa86e;
+    --cream: #f5f2eb;
+    --text: #2a2e1a;
+    --muted: #6b7050;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(245,242,235,0.95);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--olive-dark);
+    text-decoration: none;
+  }
+
+  .back-link {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .back-link:hover { color: var(--olive); }
+
+  .page-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 6rem 4rem 8rem;
+  }
+
+  .page-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .page-eyebrow::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .page-title {
+    font-family: var(--serif);
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--olive-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .page-title em { font-style: italic; color: var(--olive-mid); }
+
+  .page-subtitle {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--muted);
+    border-left: 2px solid var(--olive-pale);
+    padding-left: 1.5rem;
+    margin-bottom: 4rem;
+    max-width: 550px;
+  }
+
+  .divider { width: 48px; height: 1px; background: var(--border); margin-bottom: 4rem; }
+
+  .image-block {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+    background: var(--bg2);
+  }
+
+  .image-block img { width: 100%; display: block; }
+
+  .image-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--olive-pale);
+  }
+
+  .image-caption {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .project-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 4rem;
+  }
+
+  .meta-cell { background: var(--surface); padding: 1.5rem; }
+  .meta-label { font-family: var(--sans); font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--sage); margin-bottom: 0.5rem; }
+  .meta-value { font-family: var(--serif); font-size: 17px; color: var(--olive-dark); }
+
+  /* Diagram Section */
+  .diagram-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 4rem;
+  }
+
+  .diagram-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-top: 2rem;
+  }
+
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 4rem; }
+  .chip { font-family: var(--sans); font-size: 11px; padding: 0.4rem 1rem; background: var(--olive-pale); color: var(--olive-dark); border-radius: 50px; border: 1px solid var(--olive-light); }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; justify-content: space-between; max-width: 900px; margin: 0 auto; }
+  .footer-copy { font-family: var(--sans); font-size: 11px; color: var(--muted); opacity: 0.7; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .page-content { padding: 4rem 1.5rem 6rem; }
+    .project-meta { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Shannon Wu</a>
+  <a href="index.html" class="back-link">← Back to portfolio</a>
+</nav>
+
+<div class="page-content">
+
+  <div class="page-eyebrow">02 / Biomimicry x Composite Manufacturing</div>
+  <h1 class="page-title"><em>Investigation of Z-Pinning Fibers in</em> <p> Composites Structures</p></h1>
+  <p class="page-subtitle">
+    Mimicking the delaminating structure of the Diabolical Ironclad Beetle to create stronger and more ductile fasteners for aerospace applications.
+  </p>
+
+<p style="margin-bottom: 2rem; color: var(--text);">
+My first project at the Kisailus Lab focuses on using composite manufacturing to replicate the medial sutures of the Diabolical Ironclad Beetle.
+    <p>
+  <b>
+
+    The Problem
+  </b>
+  </p>
+  
+
+<div style="margin-bottom: 30px;"><p>
+Conventional fasteners like nuts and bolts induce failure points in mechanical structures because they are stress concentrators due to its geometry discontinuities and material properties[1]. This may lead to cracking and catastrophic failure under a load[2]. In order to solve this problem, the ductility of fasteners must be increased to strengthen the structure’s fracture resistance and overall toughness.
+</p>
+</div>
+<div>
+  <p>
+    <b>
+      The Solution
+    </b>
+    </p>
+  <p>
+ The Diabolical Ironclad Beetle (Phloeodes diabolicus) has developed a mechanism to compensate for its inability to fly away from predators. Medial sutures in its elytra utilizes interlocking dovetail-like joints made from laminated layers that delaminate under high load, as shown in (a, c) for SEM of the effects compression on the elytra has on the sutures and (b) for how the microstructure delaminates under load. The laminated layer cuticle dissipates energy across its elytra and is the reason why the beetle can withstand 39,000 times its own weight[3]. (d) pictures how the fractured suture fails under a load, which the suture behaves differently from conventional fasteners because it fails through fiber bridging and delamination instead of cracking.
+ In addition, the sutures have relatively incompressible, out of plane fibers called z-pins running between the laminates (e), which are hypothesized to increase the stiffness and delamination resistance of the structure[4].
+
+</p>
+
+   <div class="image-block">
+    <img src="solution figures.png" alt="SEM & CT scan"
+      onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><path d=\'M24 14V24L30 30\' stroke=\'#5c6b2e\' stroke-width=\'2\' stroke-linecap=\'round\'/></svg><p>Add Prototype Image</p></div>'">
+  </div>
+  <p class="image-caption">SEM & CT scan of beetle suture</p>
+
+    <div class="image-block">
+    <img src="confocal.png" alt="SEM & CT scan"
+      onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><path d=\'M24 14V24L30 30\' stroke=\'#5c6b2e\' stroke-width=\'2\' stroke-linecap=\'round\'/></svg><p>Add Prototype Image</p></div>'">
+  </div>
+  <p class="image-caption">Confocal microscopy of beetle suture</p>
+<br>
+</div>
+
+
+<p>
+ <b>
+    My work
+    </b>
+<div style="margin-bottom: 30px;"><p>
+Based on the previous research done by Jesus Rivera, we plan to test out variations in the z-pin placement and quantity across our suture samples made of carbon fiber prepregs and epoxy resins. We define the suture as the two wing elytra fusing together, and the blade as the individual interlocking parts of the suture. In this report, I refer to the blade as the samples we are manufacturing.
+ One way we are varying our samples is by placing 20 z-pins at different distances away from the blade core. Once we have gotten consistent blades, we will investigate how the z-pinning fibers affect the mechanical properties of the suture by interlocking them with aluminum channels and sending them off to our collaborators at Purdue University for tensile testing.
+
+</p>
+    <div class="image-block">
+    <img src="t2.png" alt="aluminum channel"
+      onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 48 48\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z\' stroke=\'#5c6b2e\' stroke-width=\'2\'/><path d=\'M24 14V24L30 30\' stroke=\'#5c6b2e\' stroke-width=\'2\' stroke-linecap=\'round\'/></svg><p>Add Prototype Image</p></div>'">
+  </div>
+  <p class="image-caption">Sample suture in aluminum channel for tensile testing</p>
+
+</div>
+</p>
+ 
+
+<div class="divider"></div>
+
+  <div class="project-tags">
+    <span class="chip">Biomimicry</span>
+    <span class="chip">Sustainable Design</span>
+    <span class="chip">Material Science</span>
+  </div>
+
+</div>
+
+<footer>
+  <span class="footer-copy">© 2026 Shannon Wu</span>
+  <span class="footer-tagline">Inspired by nature, built for the future.</span>
+</footer>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
