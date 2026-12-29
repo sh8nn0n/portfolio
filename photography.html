@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A collection of photographs by Shannon Wu.">
+  <title>Photography — Shannon Wu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f5f2eb;
+      --bg2: #ede9df;
+      --border: #cdc9b8;
+      --olive: #5c6b2e;
+      --olive-dark: #3d4a1a;
+      --olive-mid: #7a8c3a;
+      --olive-pale: #dde4c0;
+      --sage: #8fa86e;
+      --text: #2a2e1a;
+      --muted: #6b7050;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', sans-serif;
+    }
+
+    body { min-height: 100vh; background:
+  linear-gradient(rgba(245, 242, 235, 0.5), rgba(245, 242, 235, 0.5)),
+  url("album cover.png") center 100% / 100% auto scroll;
+   color: var(--text); font-family: var(--sans); line-height: 1.7; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 4rem; background: rgba(245,242,235,.95); border-bottom: 1px solid var(--border); }
+    .nav-logo { color: var(--olive-dark); font: italic 18px var(--serif); text-decoration: none; }
+    .back-link { color: var(--muted); font-size: 11px; letter-spacing: .18em; text-decoration: none; text-transform: uppercase; }
+    .back-link:hover { color: var(--olive); }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 5rem 4rem 7rem; }
+    .eyebrow { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; color: var(--sage); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
+    .eyebrow::before { width: 20px; height: 1px; background: var(--sage); content: ''; }
+    h1 { margin-bottom: .75rem; color: var(--olive-dark); font: 300 clamp(48px, 7vw, 82px)/1 var(--serif); }
+    .intro { max-width: 520px; margin-bottom: 3rem; color: var(--muted); font: italic 18px/1.7 var(--serif); }
+
+    .gallery-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
+    .gallery-heading h2 { color: var(--olive-dark); font: 300 28px var(--serif); }
+    .controls { display: flex; gap: .5rem; }
+    .carousel-button { width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 50%; background: transparent; color: var(--olive-dark); cursor: pointer; font-size: 20px; transition: background .2s, color .2s; }
+    .carousel-button:hover { background: var(--olive-dark); color: var(--bg); }
+    .photo-card:focus-visible { outline: 3px solid var(--olive-mid); outline-offset: 3px; }
+
+    .carousel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.25rem; padding: 1rem 0; }
+    .photo-card { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); }
+    .photo-card img { display: block; width: 100%; height: auto; }
+    .photo-info { position: absolute; inset: auto 0 0; padding: 3.5rem 1.25rem 1.25rem; color: white; background: linear-gradient(transparent, rgba(20,24,14,.88)); opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s; }
+    .photo-card:hover .photo-info, .photo-card:focus .photo-info, .photo-card:focus-within .photo-info { opacity: 1; transform: translateY(0); }
+    .photo-info h3 { margin-bottom: .2rem; font: 400 25px/1.1 var(--serif); }
+    .photo-caption { margin-bottom: .8rem; font-size: 12px; line-height: 1.5; }
+    .photo-specs { display: flex; flex-wrap: wrap; gap: .2rem .8rem; color: #e3e8d2; font-size: 10px; letter-spacing: .06em; }
+    .photo-specs span { white-space: nowrap; }
+    .hint { margin-top: .4rem; color: var(--muted); font-size: 11px; }
+
+    footer { display: flex; justify-content: space-between; gap: 1rem; max-width: 1200px; margin: 0 auto; padding: 2rem 4rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; }
+    .footer-tagline { font: italic 13px var(--serif); }
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.5rem; }
+      main { padding: 3.5rem 1.5rem 5rem; }
+      .carousel { grid-template-columns: 1fr; }
+      .photo-info { opacity: 1; transform: none; }
+      footer { flex-direction: column; padding: 1.5rem; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">Shannon Wu</a>
+    <a href="index.html" class="back-link">← Back to portfolio</a>
+  </nav>
+
+  <main>
+    <p class="eyebrow">Photography</p>
+    <h1>Through my lens</h1>
+    <p class="intro">A collection of moments, places, and details I’ve photographed.</p>
+
+    <section aria-labelledby="gallery-title">
+      <div class="gallery-heading">
+        <h2 id="gallery-title">Selected photographs</h2>
+      </div>
+
+      <!-- Replace each src, alt, caption, and camera detail with your own photo information. -->
+      <div class="carousel" id="photo-carousel" tabindex="0" aria-label="Photograph carousel">
+        <article class="photo-card" tabindex="0">
+          <img src="ginza sign.JPG" alt="Describe your first photograph">
+          <div class="photo-info"><h3>welcome to ginza</h3><p class="photo-caption">Add a short caption about where this was taken or what caught your eye.</p><p class="photo-specs"><span>Camera: Your camera</span><span>Lens: 35 mm</span><span>Settings: f/2.8 · 1/250 · ISO 100</span></p></div>
+        </article>
+        <article class="photo-card" tabindex="0">
+          <img src="bread.JPG" alt="Describe your second photograph">
+          <div class="photo-info"><h3>Along the coast</h3><p class="photo-caption">Replace this with your own caption.</p><p class="photo-specs"><span>Camera: Your camera</span><span>Lens: 50 mm</span><span>Settings: f/4 · 1/500 · ISO 200</span></p></div>
+        </article>
+        <article class="photo-card" tabindex="0">
+          <img src="tiffany.JPG" alt="Describe your third photograph">
+          <div class="photo-info"><h3>In the garden</h3><p class="photo-caption">Replace this with your own caption.</p><p class="photo-specs"><span>Camera: Your camera</span><span>Lens: 85 mm</span><span>Settings: f/2 · 1/400 · ISO 100</span></p></div>
+        </article>
+        <article class="photo-card" tabindex="0">
+          <img src="tokyo tower.JPG" alt="Describe your fourth photograph">
+          <div class="photo-info"><h3>Last light</h3><p class="photo-caption">Replace this with your own caption.</p><p class="photo-specs"><span>Camera: Your camera</span><span>Lens: 24 mm</span><span>Settings: f/5.6 · 1/125 · ISO 400</span></p></div>
+        </article>
+        <article class="photo-card" tabindex="0">
+          <img src="bridge.JPG" alt="Describe your fifth photograph">
+          <div class="photo-info"><h3>Small details</h3><p class="photo-caption">Replace this with your own caption.</p><p class="photo-specs"><span>Camera: Your camera</span><span>Lens: 50 mm</span><span>Settings: f/2.8 · 1/320 · ISO 200</span></p></div>
+        </article>
+        <article class="photo-card" tabindex="0">
+          <img src="butt.JPG" alt="Describe your sixth photograph">
+          <div class="photo-info"><h3>Open sky</h3><p class="photo-caption">Replace this with your own caption.</p><p class="photo-specs"><span>Camera: Your camera</span><span>Lens: 70 mm</span><span>Settings: f/8 · 1/800 · ISO 100</span></p></div>
+        </article>
+        <article class="photo-card" tabindex="0">
+          <img src="koi.JPG" alt="Describe your sixth photograph">
+          <div class="photo-info"><h3>Open sky</h3><p class="photo-caption">Replace this with your own caption.</p><p class="photo-specs"><span>Camera: Your camera</span><span>Lens: 70 mm</span><span>Settings: f/8 · 1/800 · ISO 100</span></p></div>
+        </article>
+        <article class="photo-card" tabindex="0">
+          <img src="door.JPG" alt="Describe your sixth photograph">
+          <div class="photo-info"><h3>Open sky</h3><p class="photo-caption">Replace this with your own caption.</p><p class="photo-specs"><span>Camera: Your camera</span><span>Lens: 70 mm</span><span>Settings: f/8 · 1/800 · ISO 100</span></p></div>
+        </article>
+        <article class="photo-card" tabindex="0">
+          <img src="lv.JPG" alt="Describe your sixth photograph">
+          <div class="photo-info"><h3>Open sky</h3><p class="photo-caption">Replace this with your own caption.</p><p class="photo-specs"><span>Camera: Your camera</span><span>Lens: 70 mm</span><span>Settings: f/8 · 1/800 · ISO 100</span></p></div>
+        </article>
+      </div>
+      <p class="hint">Hover over a photo or focus it with the Tab key to see its caption and settings.</p>
+    </section>
+
+
+
+    
+
+  </main>
+
+  <footer>
+    <span>© 2026 Shannon Wu. All rights reserved.</span>
+    <span class="footer-tagline">Inspired by nature, built for the future.</span>
+  </footer>
+
+</body>
+</html>
